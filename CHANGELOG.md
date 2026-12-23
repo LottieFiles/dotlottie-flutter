@@ -1,4 +1,4 @@
-## Unreleased
+## 0.4.0
 
 * **Breaking**: `DotLottieViewController.stateMachineOverrideState()` is removed on every
   platform. The engine no longer has the call, and dotlottie-ios 0.19.0 and dotlottie-android
