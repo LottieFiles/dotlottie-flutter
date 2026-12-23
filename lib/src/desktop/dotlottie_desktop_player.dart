@@ -5,6 +5,15 @@ import 'package:ffi/ffi.dart';
 
 import '../ffi/dotlottie_bindings.dart';
 
+/// Whether [url] points to a Lottie `.json` file rather than a `.lottie` one.
+///
+/// The extension is read from the path, so a query string or fragment (signed
+/// URLs, cache busters) does not hide it. URLs that only end in `.json`, such
+/// as `?file=a.json`, count too.
+bool isJsonUrl(String url) =>
+    Uri.parse(url).path.toLowerCase().endsWith('.json') ||
+    url.toLowerCase().endsWith('.json');
+
 class DotLottieFfiPlayer {
   late final Pointer<DotLottiePlayer> _ptr;
   Pointer<Uint32>? _pixelBuffer;
@@ -97,7 +106,7 @@ class DotLottieFfiPlayer {
       final builder = BytesBuilder();
       await response.forEach(builder.add);
       final bytes = builder.takeBytes();
-      if (url.toLowerCase().endsWith('.json')) {
+      if (isJsonUrl(url)) {
         loadJson(String.fromCharCodes(bytes));
       } else {
         loadBytes(bytes);
