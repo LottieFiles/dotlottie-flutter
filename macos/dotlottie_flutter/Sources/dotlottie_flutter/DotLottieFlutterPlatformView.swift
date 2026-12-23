@@ -881,15 +881,6 @@ class DotLottieFlutterPlatformView: NSObject {
                 result(FlutterError(code: "INVALID_ARGS", message: "Invalid seed argument", details: nil))
             }
 
-        case "stateMachineOverrideState":
-            if let args = call.arguments as? [String: Any],
-               let state = args["state"] as? String {
-                let immediate = args["immediate"] as? Bool ?? false
-                result(animation.stateMachineOverrideCurrentState(state, immediate: immediate))
-            } else {
-                result(FlutterError(code: "INVALID_ARGS", message: "Invalid state argument", details: nil))
-            }
-
         case "stateMachineResetInput":
             if let args = call.arguments as? [String: Any],
                let key = args["key"] as? String {

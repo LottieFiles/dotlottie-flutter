@@ -135,7 +135,6 @@ class DotLottieFfiPlayer {
   String? stateMachineStatus() => null;
   bool setSeed(int seed) => false;
   bool resetInput(String key) => false;
-  bool overrideCurrentState(String state, bool immediate) => false;
   Map<String, String> getInputs() => {};
   String? getStateMachine(String id) => null;
   int frameworkSetup() => 0;

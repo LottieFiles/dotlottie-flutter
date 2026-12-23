@@ -381,7 +381,6 @@ await _controller?.play();
 | `stateMachineGetBooleanInput(String key)` | `Future<bool?>` | Gets a boolean input value. |
 | `stateMachineGetInputs()` | `Future<Map<String, String>?>` | Gets all input names and their types. |
 | `stateMachineResetInput(String key)` | `Future<bool?>` | Resets an input to its initial value. |
-| `stateMachineOverrideState(String state, {bool immediate})` | `Future<bool?>` | Forces the state machine into a state, skipping transitions and guards. |
 | `stateMachineCurrentState()` | `Future<String?>` | Gets the current state name. |
 | `stateMachineStatus()` | `Future<String?>` | Gets the state machine status (e.g., `'Running'`, `'Stopped'`). |
 | `stateMachineSetSeed(int seed)` | `Future<bool?>` | Seeds the state machine's random number generator. |

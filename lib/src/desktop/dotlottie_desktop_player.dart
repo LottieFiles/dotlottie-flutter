@@ -712,17 +712,6 @@ class DotLottieFfiPlayer {
     }
   }
 
-  bool overrideCurrentState(String state, bool immediate) {
-    if (!stateMachineActive) return false;
-    final ptr = state.toNativeUtf8();
-    try {
-      return dotlottieStateMachineOverrideCurrentState(_sm!, ptr, immediate) ==
-          kResultSuccess;
-    } finally {
-      malloc.free(ptr);
-    }
-  }
-
   /// Returns every input name mapped to its type (`Numeric`, `Boolean`,
   /// `String` or `Event`), including the built-in inputs.
   Map<String, String> getInputs() {

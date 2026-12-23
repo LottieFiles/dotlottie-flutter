@@ -12,7 +12,7 @@ let package = Package(
         .library(name: "dotlottie-flutter", targets: ["dotlottie_flutter"])
     ],
     dependencies: [
-        .package(url: "https://github.com/LottieFiles/dotlottie-ios.git", from: "0.17.0"),
+        .package(url: "https://github.com/LottieFiles/dotlottie-ios.git", .upToNextMinor(from: "0.19.0")),
         .package(name: "FlutterFramework", path: "../FlutterFramework")
     ],
     targets: [
