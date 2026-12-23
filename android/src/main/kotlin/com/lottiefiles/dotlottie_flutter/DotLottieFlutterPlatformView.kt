@@ -941,21 +941,6 @@ class DotLottiePlatformView(
                         result.success(emptyMap<String, String>())
                     }
                 }
-                "stateMachineOverrideState" -> {
-                    val state = call.argument<String>("state")
-                    if (state != null) {
-                        val immediate = call.argument<Boolean>("immediate") ?: false
-                        try {
-                            result.success(
-                                    player.stateMachineOverrideCurrentState(state, immediate)
-                            )
-                        } catch (e: Exception) {
-                            result.success(false)
-                        }
-                    } else {
-                        result.error("INVALID_ARGS", "Invalid state argument", null)
-                    }
-                }
                 "stateMachineResetInput" -> {
                     val key = call.argument<String>("key")
                     if (key != null) {

@@ -1571,25 +1571,6 @@ class DotLottieViewController {
     }
   }
 
-  /// Forces the state machine into [state], skipping transitions and guards. Returns `true` on success.
-  ///
-  /// With [immediate] set, the new state is evaluated right away instead of on
-  /// the next tick or input change.
-  Future<bool?> stateMachineOverrideState(
-    String state, {
-    bool immediate = false,
-  }) async {
-    try {
-      return await _channel.invokeMethod<bool>('stateMachineOverrideState', {
-        'state': state,
-        'immediate': immediate,
-      });
-    } catch (e) {
-      debugPrint('Error calling stateMachineOverrideState: $e');
-      return false;
-    }
-  }
-
   /// Resets the state machine input [key] to its initial value. Returns `true` on success.
   Future<bool?> stateMachineResetInput(String key) async {
     try {
@@ -2225,11 +2206,6 @@ class DotLottieDesktopViewController extends DotLottieViewController {
   @override Future<String?> stateMachineCurrentState() async => _ffi.currentState();
   @override Future<String?> stateMachineStatus() async => _ffi.stateMachineStatus();
   @override Future<bool?> stateMachineSetSeed(int seed) async => _ffi.setSeed(seed);
-  @override Future<bool?> stateMachineOverrideState(
-    String state, {
-    bool immediate = false,
-  }) async =>
-      _ffi.overrideCurrentState(state, immediate);
   @override Future<bool?> stateMachineResetInput(String key) async =>
       _ffi.resetInput(key);
   @override Future<String?> getStateMachine(String id) async => _ffi.getStateMachine(id);

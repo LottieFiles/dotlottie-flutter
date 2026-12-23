@@ -1,3 +1,21 @@
+## 0.4.0
+
+* **Breaking**: `DotLottieViewController.stateMachineOverrideState()` is removed on every
+  platform. The engine no longer has the call, and dotlottie-ios 0.19.0 and dotlottie-android
+  0.19.0 removed it
+* fix(ios, macos): the build no longer fails with `Value of type 'DotLottieAnimation' has no
+  member 'stateMachineOverrideCurrentState'` when Swift Package Manager is used. The plugin
+  accepted any dotlottie-ios release from 0.17.0 up, so new builds picked up 0.19.0, which
+  removed that method. The plugin no longer calls it, and the dotlottie-ios version is now
+  pinned exactly so a new release is only picked up by a plugin release (#59)
+* chore: bumped dotlottie-android to 0.19.0 and dotlottie-ios to 0.19.0 (Swift Package Manager).
+  See the [dotlottie-android](https://github.com/LottieFiles/dotlottie-android/releases/tag/0.19.0)
+  and [dotlottie-ios](https://github.com/LottieFiles/dotlottie-ios/releases/tag/v0.19.0) release
+  notes for the engine fixes that come with them. Since 0.18.0, dotlottie-ios no longer bundles
+  the WebGPU renderer, so iOS and macOS apps stop embedding `WgpuNative.framework`
+* chore(ios, macos): CocoaPods builds use dotlottie-ios 0.18.0, the newest release on
+  CocoaPods trunk. Swift Package Manager builds use 0.19.0
+
 ## 0.3.0
 
 * feat: `sourceType: 'file'` loads a `.lottie` or `.json` animation from a path on the local

@@ -605,11 +605,6 @@ final dotlottieStateMachineResetInput = _lib.lookupFunction<
     int Function(Pointer<DotLottieStateMachine>,
         Pointer<Utf8>)>('dotlottie_state_machine_reset_input');
 
-final dotlottieStateMachineOverrideCurrentState = _lib.lookupFunction<
-    Int32 Function(Pointer<DotLottieStateMachine>, Pointer<Utf8>, Bool),
-    int Function(Pointer<DotLottieStateMachine>, Pointer<Utf8>,
-        bool)>('dotlottie_state_machine_override_current_state');
-
 final dotlottieStateMachineGetInputsCount = _lib.lookupFunction<
     Int32 Function(Pointer<DotLottieStateMachine>, Pointer<Uint32>),
     int Function(Pointer<DotLottieStateMachine>,

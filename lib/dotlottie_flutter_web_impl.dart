@@ -408,13 +408,6 @@ class DotLottieWebView {
         final seed = (call.arguments as Map)['seed'] as num;
         return stateMachineSetSeed(seed.toInt());
 
-      case 'stateMachineOverrideState':
-        final args = call.arguments as Map;
-        return stateMachineOverrideState(
-          args['state'] as String,
-          args['immediate'] as bool? ?? false,
-        );
-
       case 'stateMachineResetInput':
         final key = (call.arguments as Map)['key'] as String;
         return stateMachineResetInput(key);
@@ -1855,24 +1848,6 @@ class DotLottieWebView {
         final player = dotLottiePlayer as JSObject;
         final method = player['stateMachineSetSeed'.toJS] as JSFunction;
         final result = method.callAsFunction(player, seed.toJS);
-        return (result as JSBoolean?)?.toDart ?? false;
-      } catch (e) {
-        return false;
-      }
-    }
-    return false;
-  }
-
-  bool stateMachineOverrideState(String state, bool immediate) {
-    if (dotLottiePlayer != null && !isDisposed) {
-      try {
-        final player = dotLottiePlayer as JSObject;
-        final method = player['stateMachineOverrideState'.toJS] as JSFunction;
-        final result = method.callAsFunction(
-          player,
-          state.toJS,
-          immediate.toJS,
-        );
         return (result as JSBoolean?)?.toDart ?? false;
       } catch (e) {
         return false;
