@@ -16,6 +16,32 @@ import 'src/desktop/dotlottie_desktop_player_stub.dart'
 import 'src/file_loader_stub.dart' if (dart.library.io) 'src/file_loader_io.dart';
 import 'src/state_machine_interactions.dart';
 
+/// Builds the arguments map sent to the web `initialize` method channel call.
+@visibleForTesting
+Map<String, dynamic> buildWebInitializeParams(DotLottieView widget) {
+  return {
+    'autoplay': widget.autoplay,
+    'loop': widget.loop,
+    'loopCount': widget.loopCount,
+    'mode': widget.mode,
+    'speed': widget.speed,
+    'useFrameInterpolation': widget.useFrameInterpolation,
+    if (widget.segment != null) 'segment': widget.segment,
+    if (widget.backgroundColor != null)
+      'backgroundColor': widget.backgroundColor,
+    if (widget.fit != null) 'fit': _boxFitToFitString(widget.fit),
+    if (widget.marker != null) 'marker': widget.marker,
+    if (widget.themeId != null) 'themeId': widget.themeId,
+    if (widget.stateMachineId != null) 'stateMachineId': widget.stateMachineId,
+    if (widget.animationId != null) 'animationId': widget.animationId,
+    if (widget.externalAssets != null) 'externalAssets': widget.externalAssets,
+    'sourceType': widget.sourceType,
+    'source': widget.source,
+    if (widget.width != null) 'width': widget.width,
+    if (widget.height != null) 'height': widget.height,
+  };
+}
+
 /// Maps a Flutter [BoxFit] to the fit string understood by the native players.
 /// Returns `null` when [fit] is `null`. `scaleDown` has no native equivalent and
 /// is approximated by `contain`.
@@ -388,28 +414,10 @@ class _DotLottieViewState extends State<DotLottieView> {
 
         if (_controller != null && mounted) {
           try {
-            await _controller!._channel.invokeMethod('initialize', {
-              'autoplay': widget.autoplay,
-              'loop': widget.loop,
-              'loopCount': widget.loopCount,
-              'mode': widget.mode,
-              'speed': widget.speed,
-              'useFrameInterpolation': widget.useFrameInterpolation,
-              if (widget.segment != null) 'segment': widget.segment,
-              if (widget.backgroundColor != null)
-                'backgroundColor': widget.backgroundColor,
-              if (widget.marker != null) 'marker': widget.marker,
-              if (widget.themeId != null) 'themeId': widget.themeId,
-              if (widget.stateMachineId != null)
-                'stateMachineId': widget.stateMachineId,
-              if (widget.animationId != null) 'animationId': widget.animationId,
-              if (widget.externalAssets != null)
-                'externalAssets': widget.externalAssets,
-              'sourceType': widget.sourceType,
-              'source': widget.source,
-              if (widget.width != null) 'width': widget.width,
-              if (widget.height != null) 'height': widget.height,
-            });
+            await _controller!._channel.invokeMethod(
+              'initialize',
+              buildWebInitializeParams(widget),
+            );
           } catch (e) {
             debugPrint('🔴 Flutter: Error sending initialize: $e');
           }
