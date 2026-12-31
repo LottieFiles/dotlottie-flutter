@@ -477,6 +477,7 @@ class _DotLottieViewState extends State<DotLottieView> {
           logicalWidth: w,
           logicalHeight: h,
           devicePixelRatio: dpr,
+          animationId: widget.animationId,
           stateMachineId: widget.stateMachineId,
           onViewCreated: widget.onViewCreated,
           onLoad: widget.onLoad,
@@ -2218,6 +2219,11 @@ class DotLottieDesktopViewController extends DotLottieViewController {
 // Desktop widget
 // ---------------------------------------------------------------------------
 
+/// Optional factory used in widget tests to supply a fake [DotLottieFfiPlayer]
+/// without loading the native desktop library.
+@visibleForTesting
+DotLottieFfiPlayer Function()? debugDesktopPlayerFactory;
+
 class _DotLottieDesktopWidget extends StatefulWidget {
   final String sourceType;
   final String source;
@@ -2230,6 +2236,7 @@ class _DotLottieDesktopWidget extends StatefulWidget {
   final double logicalWidth;
   final double logicalHeight;
   final double devicePixelRatio;
+  final String? animationId;
   final String? stateMachineId;
   final Function(DotLottieViewController)? onViewCreated;
   final VoidCallback? onLoad;
@@ -2269,6 +2276,7 @@ class _DotLottieDesktopWidget extends StatefulWidget {
     required this.logicalWidth,
     required this.logicalHeight,
     required this.devicePixelRatio,
+    this.animationId,
     this.stateMachineId,
     this.onViewCreated,
     this.onLoad,
@@ -2321,7 +2329,7 @@ class _DotLottieDesktopWidgetState extends State<_DotLottieDesktopWidget>
   @override
   void initState() {
     super.initState();
-    _ffi = DotLottieFfiPlayer();
+    _ffi = debugDesktopPlayerFactory?.call() ?? DotLottieFfiPlayer();
     _ffi.configure(
       loop: widget.loop,
       speed: widget.speed,
@@ -2347,6 +2355,8 @@ class _DotLottieDesktopWidgetState extends State<_DotLottieDesktopWidget>
     }
     if (widget.source != old.source || widget.sourceType != old.sourceType) {
       _loadAnimation();
+    } else if (widget.animationId != old.animationId) {
+      _applyAnimationId();
     }
     if (widget.stateMachineId != old.stateMachineId) {
       final smId = widget.stateMachineId;
@@ -2395,6 +2405,14 @@ class _DotLottieDesktopWidgetState extends State<_DotLottieDesktopWidget>
     }
   }
 
+  void _applyAnimationId() {
+    if (!mounted || _ffi.isDisposed) return;
+    final animId = widget.animationId;
+    if (animId != null && animId.isNotEmpty) {
+      _ffi.loadAnimation(animId);
+    }
+  }
+
   Future<void> _loadAnimation() async {
     switch (widget.sourceType) {
       case 'json':
@@ -2404,6 +2422,7 @@ class _DotLottieDesktopWidgetState extends State<_DotLottieDesktopWidget>
           await _ffi.loadUrl(widget.source);
         } catch (e) {
           debugPrint('dotlottie: failed to download ${widget.source}: $e');
+          return;
         }
       case 'asset':
         try {
@@ -2416,6 +2435,7 @@ class _DotLottieDesktopWidgetState extends State<_DotLottieDesktopWidget>
           }
         } catch (e) {
           debugPrint('dotlottie: failed to load asset ${widget.source}: $e');
+          return;
         }
       case 'file':
         try {
@@ -2427,8 +2447,10 @@ class _DotLottieDesktopWidgetState extends State<_DotLottieDesktopWidget>
           }
         } catch (e) {
           debugPrint('dotlottie: failed to load file ${widget.source}: $e');
+          return;
         }
     }
+    _applyAnimationId();
   }
 
   void _onTick(Duration elapsed) {
