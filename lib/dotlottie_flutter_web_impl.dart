@@ -8,6 +8,7 @@ import 'package:flutter_web_plugins/flutter_web_plugins.dart';
 import 'package:web/web.dart' as web;
 
 import 'dotlottie_flutter_platform_interface.dart';
+import 'src/web/web_player_config.dart';
 
 // Store view instances globally so they can be accessed by method channels
 final Map<int, DotLottieWebView> _viewInstances = {};
@@ -520,6 +521,11 @@ class DotLottieWebView {
       final backgroundColor = config['backgroundColor'] as String?;
       if (backgroundColor != null) {
         element.style.backgroundColor = backgroundColor;
+      }
+
+      final marker = extractWebInitialMarker(config);
+      if (marker != null) {
+        playerConfig['marker'.toJS] = marker.toJS;
       }
 
       final themeId = config['themeId'] as String? ?? '';
