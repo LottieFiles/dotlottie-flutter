@@ -551,7 +551,7 @@ class DotLottieWebView {
       final fitString = config['fit'] as String?;
       if (fitString != null) {
         final layoutObj = JSObject();
-        layoutObj['fit'.toJS] = fitString.toJS;
+        layoutObj['fit'.toJS] = _fitToWebString(fitString).toJS;
         layoutObj['align'.toJS] = [0.5.toJS, 0.5.toJS].toJS;
         playerConfig['layout'.toJS] = layoutObj;
       }
