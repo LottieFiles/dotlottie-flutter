@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dotlottie_flutter/src/desktop/dotlottie_desktop_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,5 +15,12 @@ void main() {
     expect(isJsonUrl('https://example.com/a.lottie'), isFalse);
     expect(isJsonUrl('https://example.com/a.lottie?v=1'), isFalse);
     expect(isJsonUrl('https://example.com/a.json.lottie'), isFalse);
+  });
+
+  test('decodes UTF-8 JSON bytes without corrupting non-ASCII characters', () {
+    const json = '{"nm":"café 日本語 🎬"}';
+    final bytes = utf8.encode(json);
+    expect(decodeJsonBytes(bytes), equals(json));
+    expect(decodeJsonBytes(const []), equals(''));
   });
 }

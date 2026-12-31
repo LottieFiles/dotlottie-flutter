@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:typed_data';
@@ -13,6 +14,9 @@ import '../ffi/dotlottie_bindings.dart';
 bool isJsonUrl(String url) =>
     Uri.parse(url).path.toLowerCase().endsWith('.json') ||
     url.toLowerCase().endsWith('.json');
+
+/// Decodes a UTF-8 encoded Lottie `.json` payload from raw response [bytes].
+String decodeJsonBytes(List<int> bytes) => utf8.decode(bytes);
 
 class DotLottieFfiPlayer {
   late final Pointer<DotLottiePlayer> _ptr;
@@ -107,7 +111,7 @@ class DotLottieFfiPlayer {
       await response.forEach(builder.add);
       final bytes = builder.takeBytes();
       if (isJsonUrl(url)) {
-        loadJson(String.fromCharCodes(bytes));
+        loadJson(decodeJsonBytes(bytes));
       } else {
         loadBytes(bytes);
       }
